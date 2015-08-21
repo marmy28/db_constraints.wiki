@@ -11,7 +11,7 @@
 the absence of a value. If default constructed, a <code class="prettyprint lang-d"><u>Nullable</u>!T</code> object starts in the <b>null</b> state. Assigning it renders it
 non-<b>null</b>. Assigning <b>null</b> can nullify it again.
 Practically <code class="prettyprint lang-d"><u>Nullable</u>!T</code> stores a <code class="prettyprint lang-d">T</code> and a <code class="prettyprint lang-d">bool</code>.
-<pre style="display:inline;" class="d_inline_code">T</pre> cannot have an initial value of <b>null</b> for example strings or classes.<br><br>
+<code class="prettyprint lang-d">T</code> cannot have an initial value of <b>null</b> for example strings or classes.<br><br>
 <b>Examples:</b><br><pre class="d_code">
 <font color=blue>struct</font> CustomerRecord
 {
@@ -47,7 +47,7 @@ Practically <code class="prettyprint lang-d"><u>Nullable</u>!T</code> stores a <
 <dd>Constructor initializing <code class="prettyprint lang-d">this</code> with <code class="prettyprint lang-d"><i>value</i></code>.
 <br><br>
 <b>Params:</b><br><table><tr><td>T <i>value</i></td>
-<td>The <i>value</i> to initialize this <pre style="display:inline;" class="d_inline_code">Nullable</pre> with.</td></tr>
+<td>The <i>value</i> to initialize this <code class="prettyprint lang-d">Nullable</code> with.</td></tr>
 </table><br>
 
 </dd>
@@ -58,9 +58,9 @@ Practically <code class="prettyprint lang-d"><u>Nullable</u>!T</code> stores a <
 </dd>
 <dt><big><a name="Nullable.hasValue"></a>const pure nothrow @nogc @property @safe bool <u>hasValue</u>();
 </big></dt>
-<dd>Check if <pre style="display:inline;" class="d_inline_code">this</pre> has a value.
+<dd>Check if <code class="prettyprint lang-d">this</code> has a value.
 <br><br>
-<b>Returns:</b><br><b>true</b> <b>iff</b> <pre style="display:inline;" class="d_inline_code">this</pre> has a value, otherwise <b>false</b>.<br><br>
+<b>Returns:</b><br><b>true</b> <b>iff</b> <code class="prettyprint lang-d">this</code> has a value, otherwise <b>false</b>.<br><br>
 <b>Examples:</b><br><pre class="d_code">
 Nullable!<font color=blue>int</font> ni;
 <font color=blue>assert</font>(!ni.<u>hasValue</u>);
@@ -72,9 +72,9 @@ ni = 0;
 </dd>
 <dt><big><a name="Nullable.isNull"></a>const pure nothrow @nogc @property @safe bool <u>isNull</u>();
 </big></dt>
-<dd>Check if <pre style="display:inline;" class="d_inline_code">this</pre> is in the <b>null</b> state.
+<dd>Check if <code class="prettyprint lang-d">this</code> is in the <b>null</b> state.
 <br><br>
-<b>Returns:</b><br><b>true</b> <b>iff</b> <pre style="display:inline;" class="d_inline_code">this</pre> is in the <b>null</b> state, otherwise <b>false</b>.<br><br>
+<b>Returns:</b><br><b>true</b> <b>iff</b> <code class="prettyprint lang-d">this</code> is in the <b>null</b> state, otherwise <b>false</b>.<br><br>
 <b>Examples:</b><br><pre class="d_code">
 Nullable!<font color=blue>int</font> ni;
 <font color=blue>assert</font>(ni.<u>isNull</u>);
@@ -90,7 +90,7 @@ ni = 0;
 succeeds, <code class="prettyprint lang-d">this</code> becomes non-<b>null</b>.
 <br><br>
 <b>Params:</b><br><table><tr><td>T <i>rhs</i></td>
-<td>A value of type <pre style="display:inline;" class="d_inline_code">T</pre> to assign to this <pre style="display:inline;" class="d_inline_code">Nullable</pre>.</td></tr>
+<td>A value of type <code class="prettyprint lang-d">T</code> to assign to this <code class="prettyprint lang-d">Nullable</code>.</td></tr>
 </table><br>
 
 </dd>
@@ -121,19 +121,19 @@ ni.<u>nullify</u>();
 </dd>
 <dt><big><a name="Nullable.opCmp"></a>const pure nothrow @nogc @safe int <u>opCmp</u>(RHS : typeof(null))(inout RHS);
 </big></dt>
-<dd>Only allow the comparison if <pre style="display:inline;" class="d_inline_code">T</pre> is not a struct or if <pre style="display:inline;" class="d_inline_code">T</pre> is a struct
+<dd>Only allow the comparison if <code class="prettyprint lang-d">T</code> is not a struct or if <code class="prettyprint lang-d">T</code> is a struct
 and has defined <u>opCmp</u><br><br>
 
 </dd>
 <dt><big><a name="Nullable.opCmp.2"></a>const pure nothrow int <u>opCmp</u>(Nullable!T <i>rhs</i>);
 </big></dt>
-<dd>Only allow the comparison if <pre style="display:inline;" class="d_inline_code">T</pre> is not a struct or if <pre style="display:inline;" class="d_inline_code">T</pre> is a struct
+<dd>Only allow the comparison if <code class="prettyprint lang-d">T</code> is not a struct or if <code class="prettyprint lang-d">T</code> is a struct
 and has defined <u>opCmp</u><br><br>
 
 </dd>
 <dt><big><a name="Nullable.opCmp.3"></a>const pure nothrow int <u>opCmp</u>(inout T <i>rhs</i>);
 </big></dt>
-<dd>Only allow the comparison if <pre style="display:inline;" class="d_inline_code">T</pre> is not a struct or if <pre style="display:inline;" class="d_inline_code">T</pre> is a struct
+<dd>Only allow the comparison if <code class="prettyprint lang-d">T</code> is not a struct or if <code class="prettyprint lang-d">T</code> is a struct
 and has defined <u>opCmp</u><br><br>
 
 </dd>
@@ -142,21 +142,21 @@ and has defined <u>opCmp</u><br><br>
 <dd>Gets the <u>value</u>.
 This function is also called for the implicit conversion to <code class="prettyprint lang-d">T</code>.
 <br><br>
-<b>Returns:</b><br>The <u>value</u> held internally by this <pre style="display:inline;" class="d_inline_code">Nullable</pre> or <b>null</b>.<br><br>
+<b>Returns:</b><br>The <u>value</u> held internally by this <code class="prettyprint lang-d">Nullable</code> or <b>null</b>.<br><br>
 
 </dd>
 <dt><big><a name="Nullable.getValueOr"></a>pure ref @safe auto <u>getValueOr</u>(lazy inout T <i>extra_value</i>);
 </big></dt>
 <dd>Gets the value or the extra value passed in.
 <br><br>
-<b>Returns:</b><br>The value held internally by this <pre style="display:inline;" class="d_inline_code">Nullable</pre> or the extra value passed in.<br><br>
+<b>Returns:</b><br>The value held internally by this <code class="prettyprint lang-d">Nullable</code> or the extra value passed in.<br><br>
 
 </dd>
 <dt><big><a name="Nullable.get"></a>inout pure nothrow @nogc @property ref @safe inout(T) <u>get</u>();
 </big></dt>
 <dd>Gets the value. <code class="prettyprint lang-d">this</code> must not be in the <b>null</b> state.
 <br><br>
-<b>Returns:</b><br>The value held internally by this <pre style="display:inline;" class="d_inline_code">Nullable</pre>.
+<b>Returns:</b><br>The value held internally by this <code class="prettyprint lang-d">Nullable</code>.
 <br><br>
 <font color=red>Deprecated:</font><br>Use value instead.<br><br>
 

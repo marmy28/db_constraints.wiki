@@ -19,7 +19,7 @@ keys in an associative array.<br><br>
 </dd>
 <dt><big><a name="PrimaryKeyColumn.this"></a>this(string <i>pName</i>);
 </big></dt>
-<dd>Disabled. Cannot change the name of <pre style="display:inline;" class="d_inline_code">this</pre>.<br><br>
+<dd>Disabled. Cannot change the name of <code class="prettyprint lang-d">this</code>.<br><br>
 
 </dd>
 </dl>
@@ -40,20 +40,20 @@ database.<br><br>
 
 <dl><dt><big><a name="KeyedItem.markAsSaved"></a>pure nothrow @nogc @safe void <u>markAsSaved</u>();
 </big></dt>
-<dd>Changes <pre style="display:inline;" class="d_inline_code">this</pre> to not contain changes. Should only
+<dd>Changes <code class="prettyprint lang-d">this</code> to not contain changes. Should only
 be used after a save.<br><br>
 
 </dd>
 <dt><big><a name="KeyedItem.containsChanges"></a>pure nothrow @nogc @property @safe bool <u>containsChanges</u>();
 </big></dt>
-<dd>Read-only property telling if <pre style="display:inline;" class="d_inline_code">this</pre> contains changes.
+<dd>Read-only property telling if <code class="prettyprint lang-d">this</code> contains changes.
 <br><br>
-<b>Returns:</b><br><b>true</b> if <pre style="display:inline;" class="d_inline_code">this</pre> contains changes.<br><br>
+<b>Returns:</b><br><b>true</b> if <code class="prettyprint lang-d">this</code> contains changes.<br><br>
 
 </dd>
 <dt><big><a name="KeyedItem.notify"></a>void <u>notify</u>(string <i>propertyName</i>);
 </big></dt>
-<dd>Notifies <pre style="display:inline;" class="d_inline_code">this</pre> which property changed. If the property is
+<dd>Notifies <code class="prettyprint lang-d">this</code> which property changed. If the property is
 part of the primary key then the primary key is updated.
 This also emits a signal with the property name that changed.
 <br><br>
@@ -79,21 +79,21 @@ are the members of the class marked with
 </dd>
 <dt><big><a name="KeyedItem.setPrimaryKey"></a>void <u>setPrimaryKey</u>();
 </big></dt>
-<dd>Sets the primary key for <pre style="display:inline;" class="d_inline_code">this</pre>. This also emits a
+<dd>Sets the primary key for <code class="prettyprint lang-d">this</code>. This also emits a
 signal if it is not the first time setting the
-primary key for <pre style="display:inline;" class="d_inline_code">this</pre>.<br><br>
+primary key for <code class="prettyprint lang-d">this</code>.<br><br>
 
 </dd>
 <dt><big><a name="KeyedItem.opEquals"></a>const pure nothrow @nogc bool <u>opEquals</u>(Object <i>o</i>);
 </big></dt>
-<dd>Compares <pre style="display:inline;" class="d_inline_code">this</pre> based on the primary key.
+<dd>Compares <code class="prettyprint lang-d">this</code> based on the primary key.
 <br><br>
 <b>Returns:</b><br><b>true</b> if the primary keys equal.<br><br>
 
 </dd>
 <dt><big><a name="KeyedItem.opCmp"></a>const int <u>opCmp</u>(Object <i>o</i>);
 </big></dt>
-<dd>Compares <pre style="display:inline;" class="d_inline_code">this</pre> based on the primary key if comparison is with the same class.
+<dd>Compares <code class="prettyprint lang-d">this</code> based on the primary key if comparison is with the same class.
 <br><br>
 <b>Returns:</b><br>The comparison from the primary key.<br><br>
 

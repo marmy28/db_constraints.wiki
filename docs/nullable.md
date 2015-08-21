@@ -8,9 +8,9 @@
 <dl><dt><big><a name="Nullable"></a>struct <u>Nullable</u>(T) if (!__traits(compiles, T.init == null));
 </big></dt>
 <dd>Defines a value paired with a distinctive "<b>null</b>" state that denotes
-the absence of a value. If default constructed, a  object starts in the <b>null</b> state. Assigning it renders it
+the absence of a value. If default constructed, a <code class="prettyprint lang-d"><u>Nullable</u>!T</code> object starts in the <b>null</b> state. Assigning it renders it
 non-<b>null</b>. Assigning <b>null</b> can nullify it again.
-Practically  stores a  and a .
+Practically <code class="prettyprint lang-d"><u>Nullable</u>!T</code> stores a <code class="prettyprint lang-d">T</code> and a <code class="prettyprint lang-d">bool</code>.
 <pre style="display:inline;" class="d_inline_code">T</pre> cannot have an initial value of <b>null</b> for example strings or classes.<br><br>
 <b>Examples:</b><br><pre class="d_code">
 <font color=blue>struct</font> CustomerRecord
@@ -44,16 +44,16 @@ Practically  stores a  and a .
 <br><br>
 <dl><dt><big><a name="Nullable.this"></a>inout this(inout T <i>value</i>);
 </big></dt>
-<dd>Constructor initializing  with .
+<dd>Constructor initializing <code class="prettyprint lang-d">this</code> with <code class="prettyprint lang-d"><i>value</i></code>.
 <br><br>
-<b>Params:</b><br>\n<table><tr><td>T <i>value</i></td>
+<b>Params:</b><br><table><tr><td>T <i>value</i></td>
 <td>The <i>value</i> to initialize this <pre style="display:inline;" class="d_inline_code">Nullable</pre> with.</td></tr>
 </table><br>
 
 </dd>
 <dt><big><a name="Nullable.this.2"></a>inout pure nothrow @nogc @safe this(A : typeof(null))(A);
 </big></dt>
-<dd>Constructor initializing  to be <b>null</b>.<br><br>
+<dd>Constructor initializing <code class="prettyprint lang-d">this</code> to be <b>null</b>.<br><br>
 
 </dd>
 <dt><big><a name="Nullable.hasValue"></a>const pure nothrow @nogc @property @safe bool <u>hasValue</u>();
@@ -86,17 +86,17 @@ ni = 0;
 </dd>
 <dt><big><a name="Nullable.opAssign"></a>void <u>opAssign</u>(T <i>rhs</i>);
 </big></dt>
-<dd>Assigns  to the internally-held state. If the assignment
-succeeds,  becomes non-<b>null</b>.
+<dd>Assigns <code class="prettyprint lang-d"><i>rhs</i></code> to the internally-held state. If the assignment
+succeeds, <code class="prettyprint lang-d">this</code> becomes non-<b>null</b>.
 <br><br>
-<b>Params:</b><br>\n<table><tr><td>T <i>rhs</i></td>
+<b>Params:</b><br><table><tr><td>T <i>rhs</i></td>
 <td>A value of type <pre style="display:inline;" class="d_inline_code">T</pre> to assign to this <pre style="display:inline;" class="d_inline_code">Nullable</pre>.</td></tr>
 </table><br>
 
 </dd>
 <dt><big><a name="Nullable.opAssign.2"></a>pure nothrow @nogc @safe void <u>opAssign</u>(RHS : typeof(null))(RHS <i>rhs</i>);
 </big></dt>
-<dd>Forces  to the <b>null</b> state.<br><br>
+<dd>Forces <code class="prettyprint lang-d">this</code> to the <b>null</b> state.<br><br>
 <b>Examples:</b><br><pre class="d_code">
 Nullable!<font color=blue>int</font> ni = 0;
 <font color=blue>assert</font>(ni.hasValue);
@@ -107,7 +107,7 @@ ni = <font color=blue>null</font>;
 </dd>
 <dt><big><a name="Nullable.nullify"></a>pure nothrow @safe void <u>nullify</u>();
 </big></dt>
-<dd>Forces  to the <b>null</b> state.
+<dd>Forces <code class="prettyprint lang-d">this</code> to the <b>null</b> state.
 <br><br>
 <font color=red>Deprecated:</font><br>Assign <b>null</b> instead.<br><br>
 <b>Examples:</b><br><pre class="d_code">
@@ -140,7 +140,7 @@ and has defined <u>opCmp</u><br><br>
 <dt><big><a name="Nullable.value"></a>inout pure nothrow @nogc @property ref @safe inout(T) <u>value</u>();
 </big></dt>
 <dd>Gets the <u>value</u>.
-This function is also called for the implicit conversion to .
+This function is also called for the implicit conversion to <code class="prettyprint lang-d">T</code>.
 <br><br>
 <b>Returns:</b><br>The <u>value</u> held internally by this <pre style="display:inline;" class="d_inline_code">Nullable</pre> or <b>null</b>.<br><br>
 
@@ -154,7 +154,7 @@ This function is also called for the implicit conversion to .
 </dd>
 <dt><big><a name="Nullable.get"></a>inout pure nothrow @nogc @property ref @safe inout(T) <u>get</u>();
 </big></dt>
-<dd>Gets the value.  must not be in the <b>null</b> state.
+<dd>Gets the value. <code class="prettyprint lang-d">this</code> must not be in the <b>null</b> state.
 <br><br>
 <b>Returns:</b><br>The value held internally by this <pre style="display:inline;" class="d_inline_code">Nullable</pre>.
 <br><br>

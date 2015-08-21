@@ -19,7 +19,7 @@ keys in an associative array.<br><br>
 </dd>
 <dt><big><a name="PrimaryKeyColumn.this"></a>this(string <i>pName</i>);
 </big></dt>
-<dd>Cannot change the name of <pre style="display:inline;" class="d_inline_code">this</pre>.<br><br>
+<dd>Disabled. Cannot change the name of <pre style="display:inline;" class="d_inline_code">this</pre>.<br><br>
 
 </dd>
 </dl>
@@ -55,7 +55,54 @@ be used after a save.<br><br>
 </big></dt>
 <dd>Notifies <pre style="display:inline;" class="d_inline_code">this</pre> which property changed. If the property is
 part of the primary key then the primary key is updated.
-This also emits a signal with the property name that changed.<br><br>
+This also emits a signal with the property name that changed.
+<br><br>
+<b>Params:</b><br><table><tr><td>string <i>propertyName</i></td>
+<td>the property name that changed.</td></tr>
+</table><br>
+
+</dd>
+<dt><big><a name="KeyedItem.PrimaryKey"></a>struct <u>PrimaryKey</u>;
+</big></dt>
+<dd>Primary key struct created at compile-time.
+This is used to compare classes. The members
+are the members of the class marked with
+@PrimaryKeyColumn().<br><br>
+
+</dd>
+<dt><big><a name="KeyedItem.key"></a>const pure nothrow @nogc @property @safe PrimaryKey <u>key</u>();
+</big></dt>
+<dd>The primary <u>key</u> property for the class.
+<br><br>
+<b>Returns:</b><br>The primary <u>key</u> for the class.<br><br>
+
+</dd>
+<dt><big><a name="KeyedItem.setPrimaryKey"></a>void <u>setPrimaryKey</u>();
+</big></dt>
+<dd>Sets the primary key for <pre style="display:inline;" class="d_inline_code">this</pre>. This also emits a
+signal if it is not the first time setting the
+primary key for <pre style="display:inline;" class="d_inline_code">this</pre>.<br><br>
+
+</dd>
+<dt><big><a name="KeyedItem.opEquals"></a>const pure nothrow @nogc bool <u>opEquals</u>(Object <i>o</i>);
+</big></dt>
+<dd>Compares <pre style="display:inline;" class="d_inline_code">this</pre> based on the primary key.
+<br><br>
+<b>Returns:</b><br><b>true</b> if the primary keys equal.<br><br>
+
+</dd>
+<dt><big><a name="KeyedItem.opCmp"></a>const int <u>opCmp</u>(Object <i>o</i>);
+</big></dt>
+<dd>Compares <pre style="display:inline;" class="d_inline_code">this</pre> based on the primary key if comparison is with the same class.
+<br><br>
+<b>Returns:</b><br>The comparison from the primary key.<br><br>
+
+</dd>
+<dt><big><a name="KeyedItem.toHash"></a>const nothrow @safe size_t <u>toHash</u>();
+</big></dt>
+<dd>Gets the hash of the primary key.
+<br><br>
+<b>Returns:</b><br>The hash of the primary key.<br><br>
 
 </dd>
 </dl>

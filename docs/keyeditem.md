@@ -37,18 +37,101 @@ be part of the struct uc_Person.
 <dt><big><a name="KeyedItem"></a>template <u>KeyedItem</u>(T)</big></dt>
 <dd>Use this in the singular class which would describe a row in your
 database.<br><br>
+<b>Examples:</b><br><pre class="d_code">
+<font color=blue>class</font> Candy
+{
+<font color=blue>private</font>:
+    string _name;
+    <font color=blue>int</font> _ranking;
+    string _brand;
+<font color=blue>public</font>:
+    string name() <font color=blue>const</font> @property @PrimaryKeyColumn() <font color=blue>nothrow</font> <font color=blue>pure</font> @safe @nogc
+    {
+        <font color=blue>return</font> _name;
+    }
+    <font color=blue>void</font> name(string value) @property
+    {
+        <font color=blue>if</font> (value != _name)
+        {
+            _name = value;
+            notify(<font color=red>"name"</font>);
+        }
+    }
+    <font color=blue>int</font> ranking() <font color=blue>const</font> @property <font color=blue>nothrow</font> <font color=blue>pure</font> @safe @nogc
+    {
+        <font color=blue>return</font> _ranking;
+    }
+    <font color=blue>void</font> ranking(<font color=blue>int</font> value) @property
+    {
+        <font color=blue>if</font> (value != _ranking)
+        {
+            _ranking = value;
+            notify(<font color=red>"ranking"</font>);
+        }
+    }
+    string brand() <font color=blue>const</font> @property <font color=blue>nothrow</font> <font color=blue>pure</font> @safe @nogc
+    {
+        <font color=blue>return</font> _brand;
+    }
+    <font color=blue>void</font> brand(string value) @property
+    {
+        <font color=blue>if</font> (value != _brand)
+        {
+            _brand = value;
+            notify(<font color=red>"brand"</font>);
+        }
+    }
 
-<dl><dt><big><a name="KeyedItem.markAsSaved"></a>pure nothrow @nogc @safe void <u>markAsSaved</u>();
-</big></dt>
-<dd>Changes <code class="prettyprint lang-d">this</code> to not contain changes. Should only
-be used after a save.<br><br>
+    <font color=blue>this</font>(string name, <font color=blue>immutable</font>(<font color=blue>int</font>) ranking, string brand)
+    {
+        <font color=blue>this</font>._name = name;
+        <font color=blue>this</font>._ranking = ranking;
+        <font color=blue>this</font>._brand = brand;
+        <font color=green>// do not forget to set the primary key
+</font>        setPrimaryKey();
+    }
+    Candy dup() <font color=blue>const</font>
+    {
+        <font color=blue>return</font> <font color=blue>new</font> Candy(<font color=blue>this</font>._name, <font color=blue>this</font>._ranking, <font color=blue>this</font>._brand);
+    }
+    <font color=blue>mixin</font> <u>KeyedItem</u>!(<font color=blue>typeof</font>(<font color=blue>this</font>));
+}
 
-</dd>
-<dt><big><a name="KeyedItem.containsChanges"></a>pure nothrow @nogc @property @safe bool <u>containsChanges</u>();
+<font color=green>// source: http://www.bloomberg.com/ss/09/10/1021_americas_25_top_selling_candies/10.htm
+</font><font color=blue>auto</font> i = <font color=blue>new</font> Candy(<font color=red>"Opal Fruit"</font>, 17, <font color=red>"Mars"</font>);
+
+<font color=blue>assert</font>(!i.containsChanges);
+
+<font color=blue>auto</font> pk = Candy.PrimaryKey(<font color=red>"Opal Fruit"</font>);
+<font color=blue>assert</font>(i.key == pk);
+<font color=blue>assert</font>(i.key.name == pk.name);
+
+<font color=blue>auto</font> j = <font color=blue>new</font> Candy(<font color=red>"Opal Fruit"</font>, 0, <font color=red>""</font>);
+<font color=green>// since name is the primary key i and j are equal because the names are equal
+</font><font color=blue>assert</font>(i == j);
+
+<font color=green>// in 1967 Opal Fruits came to America and changed its name
+</font>i.name = <font color=red>"Starburst"</font>;
+<font color=blue>assert</font>(i.containsChanges);
+i.markAsSaved();
+<font color=blue>assert</font>(!i.containsChanges);
+
+<font color=green>// by changing the name it also changes the primary key
+</font><font color=blue>assert</font>(i.key != pk);
+<font color=blue>assert</font>(i != j);
+</pre>
+<br><br>
+<dl><dt><big><a name="KeyedItem.containsChanges"></a>pure nothrow @nogc @property @safe bool <u>containsChanges</u>();
 </big></dt>
 <dd>Read-only property telling if <code class="prettyprint lang-d">this</code> contains changes.
 <br><br>
 <b>Returns:</b><br><b>true</b> if <code class="prettyprint lang-d">this</code> contains changes.<br><br>
+
+</dd>
+<dt><big><a name="KeyedItem.markAsSaved"></a>pure nothrow @nogc @safe void <u>markAsSaved</u>();
+</big></dt>
+<dd>Changes <code class="prettyprint lang-d">this</code> to not contain changes. Should only
+be used after a save.<br><br>
 
 </dd>
 <dt><big><a name="KeyedItem.notify"></a>void <u>notify</u>(string <i>propertyName</i>);

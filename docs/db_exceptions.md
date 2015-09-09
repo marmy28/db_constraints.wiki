@@ -17,17 +17,13 @@ Parameters | Description
 ---|---
 string _msg_|
 the message thrown with the unique constraint violation.
-
 string _file_|
 the _file_ the error was in.
-
 size_t _line_|
 _line_ number where the error was.
-
 Throwable _next_|
 references the exception that was being handled when
     this one was generated
-
 
 
 

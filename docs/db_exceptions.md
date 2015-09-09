@@ -28,7 +28,6 @@ Throwable _next_|
 references the exception that was being handled when
     this one was generated
 
-|
 
 
 

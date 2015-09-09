@@ -10,18 +10,16 @@ there is a unique constraint violation.
 ```d
 this(string msg, string file = __FILE__, size_t line = __LINE__, Throwable next = null);
  ```
- Params:
-Parameters | Description
----|---
+ *Params* |
+---|
 string msg|
-the message thrown with the unique constraint violation.
+...the message thrown with the unique constraint violation.|
 string file|
-the file the error was in.
+...the file the error was in.|
 size_t line|
-line number where the error was.
+...line number where the error was.|
 Throwable next|
-references the exception that was being handled when
-    this one was generated
+...references the exception that was being handled when this one was generated|
 
  
 

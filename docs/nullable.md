@@ -155,7 +155,7 @@ pure nothrow @safe void nullify();
 **Summary:**
 Forces this to the null state.
 
-Deprecated:
+:no_entry: Deprecated:
 Assign null instead.
 **Examples:**
 ```d
@@ -235,7 +235,7 @@ Gets the value. this must not be in the null state.
 **Returns:**
 The value held internally by this Nullable.
 
-Deprecated:
+:no_entry: Deprecated:
 Use value instead.
  
 

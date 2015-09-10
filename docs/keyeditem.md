@@ -24,7 +24,7 @@ will create a struct with name defined in the compile-time argument.
 For example a property marked with @UniqueColumn!("uc_Person") will
 be part of the struct uc_Person.
 
-BUGS:
+:bug: BUGS:
 Can only make one UniqueColumn struct.
  
 

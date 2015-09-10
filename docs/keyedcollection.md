@@ -214,7 +214,7 @@ Params |
 *T item*|
 &nbsp;&nbsp;&nbsp;&nbsp;the item you want to add to this.|
 
-**Throws:**
+:exclamation: **Throws:**
 UniqueConstraintException if this already contains item and
     enforceUniqueConstraints is true.
  
@@ -235,7 +235,7 @@ Params |
 *T[] items*|
 &nbsp;&nbsp;&nbsp;&nbsp;the items you want to add to this.|
 
-**Throws:**
+:exclamation: **Throws:**
 UniqueConstraintException if this already contains item.
  
 

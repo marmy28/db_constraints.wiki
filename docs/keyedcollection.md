@@ -8,9 +8,9 @@ class BaseKeyedCollection(T) if (hasMember!(T, "dup") && hasMember!(T, "key"));
 ```
 **Summary:**
 Turns the inheriting class into a base keyed collection.
-The key is based on the singular class' Clustered Key.
+The key is based on the singular class' clustered index.
 T must have a dup property and a key property.
-The clustered key and key are created when you include the keyeditem in your class.
+The clustered index and key are created when you include the keyeditem in your class.
 
 Params |
 ---|
@@ -85,7 +85,7 @@ public:
         this._ranking = ranking;
         this._annualSales = annualSales;
         this._brand = brand;
-        // do not forget to set the clustered key
+        // do not forget to set the clustered index
         setClusteredIndex();
     }
     Candy dup() const
@@ -126,6 +126,7 @@ assert(mars[milkyWay] == milkyWay);
 // use the primary key as an index
 auto pk = Candy.PrimaryKey("Milkey Way");
 assert(mars[pk] == milkyWay);
+// use the contents of the primary key as an index
 assert(mars["Milkey Way"] == milkyWay);
 
 // milky way is in mars
@@ -141,9 +142,7 @@ assert(mars.containsChanges);
 // and changed it, the primary key in mars has
 // updated so Milkey Way is no longer in it but
 // Milky Way is.
-assert(pk !in mars);
-pk.name = "Milky Way";
-assert(mars.contains(pk));
+assert("Milkey Way" !in mars);
 assert(mars.contains("Milky Way"));
 
 foreach(name_pk, candy; mars)
@@ -156,6 +155,8 @@ foreach(name_pk, candy; mars)
 auto milkyWay2 = new Candy("Milky Way", 0, 0, "");
 import std.exception : assertThrown;
 assertThrown!(Throwable)(mars ~= milkyWay2);
+
+// TODO: add in remove example
 
 
 ``` 
@@ -183,12 +184,27 @@ true if this contains changes.
 
 ***
 ```d
+const pure nothrow @nogc @property @safe bool enforceUniqueConstraints();
+pure nothrow @nogc @property @safe void enforceUniqueConstraints(bool value);
+
+```
+**Summary:**
+Getter and setter to enforce the unique constraints. By default
+this is true but you may set it to false if you have a lot of
+initial data and already trust that is unique.
+
+**Description:**
+Setting this to false means that there are no checks and if there
+is a duplicate clustered index, it will be overwritten.
+ 
+
+***
+```d
 void notify(string propertyName);
 
 ```
 **Summary:**
-Notifies this which property changed. If the property is
-part of the clustered key then the clustered key is updated.
+Notifies this which property changed.
 This also emits a signal with the property name that changed.
 
 Params |
@@ -196,6 +212,18 @@ Params |
 *string propertyName*|
 &nbsp;&nbsp;&nbsp;&nbsp;the property name that changed.|
 
+ 
+
+***
+```d
+void remove(key_type item_key);
+void remove(T item);
+void remove(A...)(A a);
+
+```
+**Summary:**
+Removes an item from this and disconnects the signals. Notifies
+that the length of this has changed.
  
 
 ***
@@ -262,15 +290,15 @@ ref T opIndex(key_type clIdx);
 
 ```
 **Summary:**
-Gets the approriate T that has clustered key clIdx.
+Gets the approriate T that has clustered index clIdx.
 
 Params |
 ---|
 *key_type clIdx*|
-&nbsp;&nbsp;&nbsp;&nbsp;the clustered key of the item you want back.|
+&nbsp;&nbsp;&nbsp;&nbsp;the clustered index of the item you want back.|
 
 **Returns:**
-The item in the collection that has clustered key clIdx.
+The item in the collection that has clustered index clIdx.
  
 
 ***
@@ -279,15 +307,15 @@ ref T opIndex(A...)(A a);
 
 ```
 **Summary:**
-Gets the approriate T that has clustered key a.
+Gets the approriate T that has clustered index a.
 
 Params |
 ---|
 *A a*|
-&nbsp;&nbsp;&nbsp;&nbsp;the fields of the clustered key of the item you want back.|
+&nbsp;&nbsp;&nbsp;&nbsp;the fields of the clustered index of the item you want back.|
 
 **Returns:**
-The item in the collection that has the clustered key with fields a.
+The item in the collection that has the clustered index with fields a.
  
 
 ***
@@ -352,11 +380,11 @@ Checks if clIdx is in the collection.
 Params |
 ---|
 *key_type clIdx*|
-&nbsp;&nbsp;&nbsp;&nbsp;the clustered key of the item you want
+&nbsp;&nbsp;&nbsp;&nbsp;the clustered index of the item you want
     to see is in the collection.|
 
 **Returns:**
-true if there is a clustered key in the collection that
+true if there is a clustered index in the collection that
     matches clIdx.
  
 
@@ -367,16 +395,16 @@ pure nothrow @nogc @safe bool opBinaryRight(string op, A...)(A a) if (op == "in"
 
 ```
 **Summary:**
-Checks if a makes a clustered key that is in the collection.
+Checks if a makes a clustered index that is in the collection.
 
 Params |
 ---|
 *A a*|
-&nbsp;&nbsp;&nbsp;&nbsp;the fields of the clustered key of the item you want
+&nbsp;&nbsp;&nbsp;&nbsp;the fields of the clustered index of the item you want
     to see is in the collection.|
 
 **Returns:**
-true if there is a clustered key in the collection that
+true if there is a clustered index in the collection that
     matches a.
  
 

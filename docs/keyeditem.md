@@ -9,13 +9,13 @@ alias PrimaryKeyColumn = UniqueConstraintColumn!"PrimaryKey".UniqueConstraintCol
 **Summary:**
 User-defined attribute that can be used with KeyedItem. KeyedItem
 will create a struct made up of all of the properties marked with
-@PrimaryKeyColumn() which can be used with KeyedCollection as
-keys in an associative array.
+@PrimaryKeyColumn which can be used with KeyedCollection as
+keys in an associative array by default.
  
 
 ***
 ```d
-struct UniqueConstraintColumn(string pName);
+struct UniqueConstraintColumn(string name_);
 
 ```
 **Summary:**
@@ -23,9 +23,6 @@ User-defined attribute that can be used with KeyedItem. KeyedItem
 will create a struct with name defined in the compile-time argument.
 For example a property marked with @UniqueColumn!("uc_Person") will
 be part of the struct uc_Person.
-
-:bug: BUGS:
-Can only make one UniqueColumn struct.
  
 
 ***
@@ -41,8 +38,7 @@ Params |
 *T*|
 &nbsp;&nbsp;&nbsp;&nbsp;the type of the class this is mixed into.|
 *ClusteredIndexAttribute*|
-&nbsp;&nbsp;&nbsp;&nbsp;the attribute associated with the clustered index.
-    The default is @PrimaryKeyColumn.|
+&nbsp;&nbsp;&nbsp;&nbsp;the attribute associated with the clustered index. The default is @PrimaryKeyColumn.|
 
 **Examples:**
 ```d
@@ -103,7 +99,7 @@ public:
         this._name = name;
         this._ranking = ranking;
         this._brand = brand;
-        // do not forget to set the clustered key
+        // do not forget to set the clustered index
         setClusteredIndex();
     }
     Candy dup() const
@@ -119,7 +115,7 @@ auto i = new Candy("Opal Fruit", 17, "Mars");
 
 assert(!i.containsChanges);
 
-auto pk = Candy.ClusteredIndex("Opal Fruit");
+auto pk = Candy.PrimaryKey("Opal Fruit");
 assert(i.key == pk);
 assert(i.key == i.PrimaryKey_key);
 assert(i.key.name == pk.name);
@@ -134,7 +130,7 @@ assert(i.containsChanges);
 i.markAsSaved();
 assert(!i.containsChanges);
 
-// by changing the name it also changes the clustered index
+// by changing the name it also changes the primary key
 assert(i.key != pk);
 assert(i != j);
 

@@ -154,12 +154,29 @@ foreach(name_pk, candy; mars)
 // result in a unique constraint violation
 auto milkyWay2 = new Candy("Milky Way", 0, 0, "");
 import std.exception : assertThrown;
-assertThrown!(Throwable)(mars ~= milkyWay2);
+assertThrown!(UniqueConstraintException)(mars ~= milkyWay2);
 
-// TODO: add in remove example
+auto violatedConstraint = "";
+assert(mars.isDuplicateItem(milkyWay2, violatedConstraint));
+assert(violatedConstraint == "PrimaryKey");
+
+// removing milky way from mars
+mars.remove("Milky Way");
+// this means milkyWay2 is no longer a duplicate
+assert(!mars.isDuplicateItem(milkyWay2, violatedConstraint));
 
 
 ``` 
+***
+```d
+alias key_type = typeof(T.key);
+
+```
+**Summary:**
+The key type is alias'd at the type since it looked better than having
+typeof(T.key) everywhere.
+ 
+
 ***
 ```d
 pure nothrow @nogc @safe void markAsSaved();
@@ -269,7 +286,7 @@ UniqueConstraintException if this already contains item.
 
 ***
 ```d
-pure nothrow ref @safe T opIndex(T item);
+ref T opIndex(T item);
 
 ```
 **Summary:**
@@ -406,6 +423,16 @@ Params |
 **Returns:**
 true if there is a clustered index in the collection that
     matches a.
+ 
+
+***
+```d
+bool isDuplicateItem(T item, out string constraintName);
+
+```
+**Summary:**
+Checks if the item has any conflicting unique constraints. This
+is more extensive than contains.
  
 
 

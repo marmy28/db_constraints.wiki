@@ -38,7 +38,7 @@ Params |
 *T*|
 &nbsp;&nbsp;&nbsp;&nbsp;the type of the class this is mixed into.|
 *ClusteredIndexAttribute*|
-&nbsp;&nbsp;&nbsp;&nbsp;the attribute associated with the clustered index. The default is @PrimaryKeyColumn.|
+&nbsp;&nbsp;&nbsp;&nbsp;the attribute associated with the clustered index.|
 
 **Examples:**
 ```d

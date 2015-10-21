@@ -1,3 +1,9 @@
 # Examples
 
-// do links to all the examples
+ + [Check Constraint](https://github.com/marmy28/db_constraints/wiki/examples_check_constraint)
+ + [Default](https://github.com/marmy28/db_constraints/wiki/examples_default)
+ + [Foreign Key](https://github.com/marmy28/db_constraints/wiki/examples_foreign_key)
+ + [Not Null](https://github.com/marmy28/db_constraints/wiki/examples_notnull)
+ + [Set Constraint](https://github.com/marmy28/db_constraints/wiki/examples_set_constraint)
+ + [Unique Constraint](https://github.com/marmy28/db_constraints/wiki/examples_unique_constraint)
+ + Enum Constraint coming soon!

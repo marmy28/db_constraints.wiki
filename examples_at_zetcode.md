@@ -6,4 +6,5 @@
  + [Not Null](https://github.com/marmy28/db_constraints/wiki/examples_notnull)
  + [Set Constraint](https://github.com/marmy28/db_constraints/wiki/examples_set_constraint)
  + [Unique Constraint](https://github.com/marmy28/db_constraints/wiki/examples_unique_constraint)
- + Enum Constraint coming soon!
+ + [Enum Constraint](https://github.com/marmy28/db_constraints/wiki/examples_enum_constraint)
+ + [Exclusion Constraint](https://github.com/marmy28/db_constraints/wiki/examples_exclusion_constraint)
